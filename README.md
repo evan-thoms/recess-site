@@ -6,3 +6,5 @@ One-page site for Recess: monthly team challenges that mix departments for hybri
 - `brand/` holds the logo files: full logo on green, white on transparent, the app icon and a vector PDF.
 
 It's a static page, so any static host works (Netlify, Vercel, GitHub Pages).
+
+Its sick as fuck
