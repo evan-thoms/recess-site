@@ -20,7 +20,7 @@
   .btn-light { background: #fff; color: var(--green); }
   .btn-light:hover { background: #E6EFEA; }
 
-  header { background: var(--green); color: #fff; padding-bottom: 72px; }
+  header { background: var(--green); color: #fff; padding-bottom: 56px; }
   .bar { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
   .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 26px; letter-spacing: -1px; }
   .contact { position: relative; }
@@ -37,7 +37,7 @@
   .hero p { font-size: clamp(18px, 2.4vw, 22px); color: var(--pale); margin: 0 auto 32px; max-width: 580px; }
 
   /* mockups */
-  .shots { display: flex; justify-content: center; align-items: flex-end; gap: 40px; flex-wrap: wrap; margin-top: 64px; }
+  .shots { display: flex; justify-content: center; align-items: flex-end; gap: 40px; flex-wrap: wrap; margin-top: 48px; }
   .shot { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 100%; min-width: 0; }
   .shot figcaption { color: var(--pale); font-size: 14px; font-weight: 600; letter-spacing: .3px; }
 
@@ -124,8 +124,8 @@
     .chat .msg, .confetti i, .typing i, .row .plus.go { animation: none; }
   }
 
-  section { padding: 80px 0; }
-  h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -1.2px; line-height: 1.1; margin: 0 0 36px; font-weight: 800; text-align: center; }
+  section { padding: 56px 0; }
+  h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -1.2px; line-height: 1.1; margin: 0 0 24px; font-weight: 800; text-align: center; }
   .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   .step { background: var(--soft); border-radius: 16px; padding: 24px; }
   .step b { display: block; font-size: 13px; color: var(--green); margin-bottom: 6px; }
@@ -133,9 +133,10 @@
   .step p { margin: 0; color: var(--muted); }
 
   .eyebrow { display: inline-block; font-size: 14px; font-weight: 600; letter-spacing: .3px; color: var(--pale); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 6px 14px; margin-bottom: 24px; }
-  .sub { text-align: center; color: var(--muted); font-size: 19px; margin: -20px 0 40px; }
-  .timeline { list-style: none; padding: 0; margin: 0 0 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; counter-reset: t; }
-  .timeline li { position: relative; padding-top: 20px; border-top: 3px solid var(--green); }
+  .sub { text-align: center; color: var(--muted); font-size: 19px; margin: -12px 0 28px; }
+  .timeline { list-style: none; padding: 0; margin: 0 0 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; counter-reset: t; }
+  .timeline li { position: relative; padding-top: 18px; }
+  .timeline li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: 2px; background: var(--green); transform-origin: left; }
   .timeline .when { font-size: 13px; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: .8px; }
   .timeline h3 { margin: 6px 0 6px; font-size: 20px; letter-spacing: -.4px; }
   .timeline p { margin: 0; color: var(--muted); }
@@ -146,7 +147,7 @@
   .deal ul { margin: 0; padding-left: 18px; font-size: 16px; font-weight: 500; }
   .deal li + li { margin-top: 6px; }
 
-  .cta { background: var(--green); color: #fff; border-radius: 24px; padding: 56px 32px; text-align: center; }
+  .cta { background: var(--green); color: #fff; border-radius: 24px; padding: 48px 32px; text-align: center; }
   .cta h2 { color: #fff; margin-bottom: 12px; }
   .cta p { color: var(--pale); font-size: 18px; margin: 0 0 28px; }
 
@@ -155,11 +156,30 @@
   @media (max-width: 720px) {
     .steps, .deal, .timeline { grid-template-columns: 1fr; }
     .sub { margin-top: -12px; }
-    header { padding-bottom: 56px; }
-    section { padding: 56px 0; }
+    header { padding-bottom: 44px; }
+    section { padding: 40px 0; }
     .contact summary { padding: 7px 14px; font-size: 14px; }
   }
+
+  /* scroll reveal */
+  .progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; background: #FAE16B; transform-origin: left; transform: scaleX(0); z-index: 50; pointer-events: none; }
+  .js [data-r] { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+  .js [data-r="pop"] { transform: translateY(24px) scale(.94); }
+  .js [data-r].in { opacity: 1; transform: none; }
+  .js .timeline li::before { transform: scaleX(0); transition: transform .9s cubic-bezier(.65,0,.35,1); transition-delay: calc(var(--d, 0s) + .15s); }
+  .js .timeline li.in::before { transform: scaleX(1); }
+  .js .hero > * { animation: heroIn .9s cubic-bezier(.2,.8,.2,1) both; }
+  .js .hero > :nth-child(2) { animation-delay: .1s; } .js .hero > :nth-child(3) { animation-delay: .2s; }
+  .js .shots .shot { animation: heroIn 1s cubic-bezier(.2,.8,.2,1) both; animation-delay: .3s; }
+  .js .shots .shot + .shot { animation-delay: .45s; }
+  @keyframes heroIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-r], .js .timeline li::before { opacity: 1; transform: none; transition: none; }
+    .js .hero > *, .js .shots .shot { animation: none; }
+    .progress { display: none; }
+  }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -226,6 +246,7 @@
   </div>
 </header>
 
+<div class="progress" id="progress" aria-hidden="true"></div>
 <main>
   <section>
     <div class="wrap">
@@ -473,5 +494,29 @@ document.addEventListener('click', function (e) {
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.querySelector('.contact').open = false; });
 </script>
 
+<script>
+(function () {
+  var groups = [['main h2, main .sub', 0], ['.steps > .step', .12], ['.timeline > li', .14], ['.deal > div', .12], ['.cta', 0]];
+  groups.forEach(function (g) {
+    document.querySelectorAll(g[0]).forEach(function (el, i) {
+      el.setAttribute('data-r', el.classList.contains('cta') ? 'pop' : '');
+      el.style.setProperty('--d', (i * g[1]) + 's');
+    });
+  });
+  var io = 'IntersectionObserver' in window && new IntersectionObserver(function (en) {
+    en.forEach(function (e) { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('[data-r]').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
+  var bar = document.getElementById('progress'), ticking = false;
+  function prog() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
+    document.querySelectorAll('[data-r]:not(.in)').forEach(function (el) { if (el.getBoundingClientRect().top < 0) el.classList.add('in'); });
+    ticking = false;
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(prog); } }, { passive: true });
+  prog();
+})();
+</script>
 </body>
 </html>
