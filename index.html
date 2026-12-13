@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recess · Team challenges for hybrid companies</title>
+<meta name="description" content="Monthly team challenges that mix your departments. We run it. HR does nothing.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+  :root { --green: #0E3B2E; --green2: #15513F; --ink: #111; --muted: #56605B; --line: #E3E6E3; --soft: #F3F6F4; --pale: #DDE8E2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: #fff; line-height: 1.5; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .btn { display: inline-block; padding: 13px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; }
+  .btn-light { background: #fff; color: var(--green); }
+  .btn-light:hover { background: #E6EFEA; }
+
+  header { background: var(--green); color: #fff; padding-bottom: 72px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 26px; letter-spacing: -1px; }
+  .bar a.mail { color: var(--pale); font-size: 15px; text-decoration: none; }
+  .bar a.mail:hover { color: #fff; }
+  .hero { padding-top: 56px; text-align: center; }
+  .hero h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1.02; letter-spacing: -2.5px; font-weight: 800; margin: 0 auto 20px; max-width: 860px; text-wrap: balance; }
+  .hero p { font-size: clamp(18px, 2.4vw, 22px); color: var(--pale); margin: 0 auto 32px; max-width: 580px; }
+
+  /* mockups */
+  .shots { display: flex; justify-content: center; align-items: flex-end; gap: 40px; flex-wrap: wrap; margin-top: 64px; }
+  .shot { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 100%; min-width: 0; }
+  .shot figcaption { color: var(--pale); font-size: 14px; font-weight: 600; letter-spacing: .3px; }
+
+  /* phone */
+  .phone { position: relative; width: 290px; height: 520px; overflow: hidden; background: #fff; color: var(--ink); border-radius: 40px; border: 10px solid #0A0A0A; padding: 22px 18px 18px; box-shadow: 0 30px 60px rgba(0,0,0,.35); text-align: left; }
+  .phone .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+  .phone .top b { font-size: 20px; letter-spacing: -.5px; }
+  .phone .top span { font-size: 12px; color: var(--muted); }
+  .you { position: relative; background: var(--green); color: #fff; border-radius: 16px; padding: 12px 16px; margin-bottom: 12px; overflow: hidden; }
+  .you small { color: var(--pale); font-size: 12px; }
+  .you .pts { font-size: 28px; font-weight: 800; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+  .you .rk { position: absolute; right: 14px; top: 14px; background: rgba(255,255,255,.16); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; transition: background .3s; }
+  .you .rk.flash { background: #FAE16B; color: var(--green); }
+  .you .goal { height: 6px; background: rgba(255,255,255,.18); border-radius: 3px; margin-top: 8px; overflow: hidden; }
+  .you .goal i { display: block; height: 100%; width: 62%; background: #fff; border-radius: 3px; transition: width .8s cubic-bezier(.2,.8,.2,1); }
+  .board { position: relative; height: 176px; }
+  .row { position: absolute; left: 0; right: 0; top: 0; height: 44px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--line); font-size: 14px; transition: transform .7s cubic-bezier(.2,.8,.2,1); background: #fff; }
+  .row .n { width: 14px; color: var(--muted); font-weight: 700; }
+  .row .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .row .mid { flex: 1; min-width: 0; }
+  .row .t { font-weight: 600; display: block; line-height: 1.2; }
+  .row .meter { display: block; height: 4px; background: var(--line); border-radius: 2px; margin-top: 5px; overflow: hidden; }
+  .row .meter i { display: block; height: 100%; border-radius: 2px; transition: width .7s cubic-bezier(.2,.8,.2,1); }
+  .row .p { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 600; min-width: 42px; text-align: right; }
+  .row.me .t { color: var(--green); }
+  .row .plus { position: absolute; right: 0; top: 8px; font-size: 12px; font-weight: 800; color: #0E9F6E; opacity: 0; pointer-events: none; }
+  .row .plus.go { animation: rise 1.2s ease-out forwards; }
+  @keyframes rise { 0% { opacity: 0; transform: translateY(6px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-22px); } }
+  .feed { background: var(--soft); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin: 12px 0; color: var(--muted); min-height: 56px; transition: opacity .3s; }
+  .feed b { color: var(--ink); }
+  .phone .log { position: relative; display: block; text-align: center; background: var(--ink); color: #fff; border-radius: 999px; padding: 12px; font-weight: 600; font-size: 14px; overflow: hidden; transition: transform .15s; }
+  .phone .log.tap { transform: scale(.95); }
+  .phone .log.tap::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: rgba(255,255,255,.35); animation: ripple .6s ease-out; }
+  @keyframes ripple { to { transform: scale(30); opacity: 0; } }
+  .toast { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; gap: 10px; align-items: center; background: #111; color: #fff; border-radius: 16px; padding: 10px 12px; box-shadow: 0 10px 24px rgba(0,0,0,.25); transform: translateY(-130%); transition: transform .45s cubic-bezier(.2,.9,.25,1.2); z-index: 3; }
+  .toast.show { transform: translateY(0); }
+  .toast .avs { display: flex; flex: none; }
+  .toast .avs span { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #111; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: #111; }
+  .toast .avs span + span { margin-left: -10px; }
+  .toast .tx { flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.3; }
+  .toast .tx b { display: block; font-size: 13px; }
+  .toast .badge { display: inline-block; margin-top: 3px; background: #FAE16B; color: #111; font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 1px 7px; }
+  .toast .amt { font-weight: 800; color: #6EE7B7; font-size: 15px; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--green); color: #fff; border-radius: 24px 24px 0 0; padding: 22px 20px 24px; text-align: center; transform: translateY(105%); transition: transform .55s cubic-bezier(.2,.9,.25,1.1); z-index: 4; }
+  .sheet.show { transform: translateY(0); }
+  .sheet .gift { width: 54px; height: 54px; margin: 0 auto 10px; border-radius: 16px; background: #FAE16B; display: flex; align-items: center; justify-content: center; }
+  .sheet b { display: block; font-size: 20px; letter-spacing: -.5px; }
+  .sheet span { color: var(--pale); font-size: 13px; }
+  .confetti { position: absolute; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+  .confetti i { position: absolute; top: -12px; width: 7px; height: 11px; border-radius: 2px; animation: fall 1.8s cubic-bezier(.25,.6,.5,1) forwards; }
+  @keyframes fall { to { transform: translate(var(--dx), 560px) rotate(var(--r)); opacity: .9; } }
+
+  /* slack-style chat */
+  .chat { width: 460px; max-width: 100%; background: #fff; color: #1D1C1D; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.35); text-align: left; }
+  .chat .head { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 1px solid #E8E8E8; font-weight: 700; font-size: 15px; }
+  .chat .head small { font-weight: 500; color: #777; font-size: 12px; display: flex; align-items: center; gap: 6px; }
+  .chat .head small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2EB67D; }
+  .stream { height: 400px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding-bottom: 6px; }
+  .chat .msg { display: flex; gap: 12px; padding: 10px 18px; animation: pop .45s cubic-bezier(.2,.9,.25,1.1); }
+  @keyframes pop { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  .chat .av { width: 36px; height: 36px; border-radius: 8px; background: var(--green); display: flex; align-items: center; justify-content: center; flex: none; }
+  .chat .who { font-size: 14.5px; } .chat .who b { margin-right: 6px; }
+  .chat .tag { font-size: 10px; font-weight: 700; background: #E8E8E8; color: #555; padding: 1px 4px; border-radius: 3px; margin-right: 6px; vertical-align: 2px; }
+  .chat .time { font-size: 12px; color: #777; }
+  .chat .body { font-size: 14.5px; margin-top: 2px; line-height: 1.45; }
+  .chat .alert { display: inline-block; background: #FFF4D1; border: 1px solid #F5D46B; border-radius: 6px; padding: 1px 7px; font-weight: 700; font-size: 13px; margin-bottom: 2px; }
+  .reacts { display: flex; gap: 6px; margin-top: 6px; }
+  .reacts span { border: 1px solid #DADADA; background: #F6F6F6; border-radius: 999px; padding: 1px 8px; font-size: 12.5px; font-variant-numeric: tabular-nums; transition: transform .15s, border-color .15s, background .15s; }
+  .reacts span.bump { transform: scale(1.15); border-color: #1D9BD1; background: #E8F5FA; }
+  .stand { margin-top: 6px; display: grid; gap: 5px; }
+  .stand div { display: grid; grid-template-columns: 62px 1fr 44px; align-items: center; gap: 8px; font-size: 13px; }
+  .stand em { font-style: normal; font-weight: 600; }
+  .stand s { text-decoration: none; height: 8px; border-radius: 4px; background: #EEE; overflow: hidden; }
+  .stand s i { display: block; height: 100%; width: 0; border-radius: 4px; transition: width 1s cubic-bezier(.2,.8,.2,1); }
+  .stand u { text-decoration: none; text-align: right; color: #555; font-variant-numeric: tabular-nums; }
+  .typing { padding: 4px 18px 6px 66px; font-size: 12px; color: #777; height: 24px; opacity: 0; transition: opacity .2s; }
+  .typing.on { opacity: 1; }
+  .typing i { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #999; margin-right: 3px; animation: dots 1s infinite; }
+  .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; margin-right: 6px; }
+  @keyframes dots { 0%, 60%, 100% { transform: none; opacity: .4; } 30% { transform: translateY(-3px); opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .row, .toast, .sheet, .stand s i, .row .meter i, .you .goal i { transition: none; }
+    .chat .msg, .confetti i, .typing i, .row .plus.go { animation: none; }
+  }
+
+  section { padding: 80px 0; }
+  h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -1.2px; line-height: 1.1; margin: 0 0 36px; font-weight: 800; text-align: center; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .step { background: var(--soft); border-radius: 16px; padding: 24px; }
+  .step b { display: block; font-size: 13px; color: var(--green); margin-bottom: 6px; }
+  .step h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -.4px; }
+  .step p { margin: 0; color: var(--muted); }
+
+  .eyebrow { display: inline-block; font-size: 14px; font-weight: 600; letter-spacing: .3px; color: var(--pale); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 6px 14px; margin-bottom: 24px; }
+  .sub { text-align: center; color: var(--muted); font-size: 19px; margin: -20px 0 40px; }
+  .timeline { list-style: none; padding: 0; margin: 0 0 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; counter-reset: t; }
+  .timeline li { position: relative; padding-top: 20px; border-top: 3px solid var(--green); }
+  .timeline .when { font-size: 13px; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: .8px; }
+  .timeline h3 { margin: 6px 0 6px; font-size: 20px; letter-spacing: -.4px; }
+  .timeline p { margin: 0; color: var(--muted); }
+  .deal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .deal div { border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .deal .perk { background: var(--soft); border-color: var(--soft); }
+  .deal h3 { margin: 0 0 12px; font-size: 14px; color: var(--green); text-transform: uppercase; letter-spacing: 1px; }
+  .deal ul { margin: 0; padding-left: 18px; font-size: 16px; font-weight: 500; }
+  .deal li + li { margin-top: 6px; }
+
+  .cta { background: var(--green); color: #fff; border-radius: 24px; padding: 56px 32px; text-align: center; }
+  .cta h2 { color: #fff; margin-bottom: 12px; }
+  .cta p { color: var(--pale); font-size: 18px; margin: 0 0 28px; }
+
+  footer { padding: 0 0 48px; color: var(--muted); font-size: 14px; text-align: center; }
+
+  @media (max-width: 720px) {
+    .steps, .deal, .timeline { grid-template-columns: 1fr; }
+    .sub { margin-top: -12px; }
+    header { padding-bottom: 56px; }
+    section { padding: 56px 0; }
+    .bar a.mail { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="#" aria-label="Recess home">
+        <svg width="38" height="38" viewBox="0 0 66 64" aria-hidden="true"><g transform="rotate(16 32 32)"><path d="M32 12c-9 0-15 7-15 16v9l-5 8h40l-5-8v-9c0-9-6-16-15-16z" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="6.5" r="3.8" fill="#fff"/><path d="M27 50a5 5 0 0 0 10 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g><path d="M58 24H65M58 32H65M58 40H65" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+        Recess
+      </a>
+      <a class="mail" href="mailto:hello@outforrecessapp.com">hello@outforrecessapp.com</a>
+    </div>
+
+    <div class="hero">
+      <div class="eyebrow">Nobody gets picked last.</div>
+      <h1>Build a team people want to show up for.</h1>
+      <p>Recess turns your company into a community with monthly challenges that mix departments. We run it. HR does nothing.</p>
+      <a class="btn btn-light" href="mailto:hello@outforrecessapp.com?subject=Recess%20pilot">Be our first pilot</a>
+    </div>
+
+    <div class="shots">
+      <figure class="shot" style="margin: 0">
+        <div class="phone" id="phone" role="img" aria-label="Recess app: a live team leaderboard where teams trade the lead as coworkers log walks, runs and workouts">
+          <div class="toast" id="toast" aria-hidden="true"></div>
+          <div class="top"><b>Leaderboard</b><span>December · Week 2</span></div>
+          <div class="you"><small>Your team · Puffin</small><div class="pts" id="myPts">1,240 pts</div><span class="rk" id="myRank">#1</span><div class="goal"><i id="goal"></i></div></div>
+          <div class="board" id="board" aria-hidden="true"></div>
+          <div class="feed" id="feed"><b>Maya</b> (Sales) and <b>Dev</b> (Eng) walked together. 2× points.</div>
+          <span class="log" id="logBtn">+ Log activity</span>
+          <div class="sheet" id="sheet" aria-hidden="true">
+            <div class="gift"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E3B2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/></svg></div>
+            <b>Prize unlocked</b>
+            <span>8 activities this month. Nice work, Maya.</span>
+          </div>
+          <div class="confetti" id="confetti" aria-hidden="true"></div>
+        </div>
+        <figcaption>The app</figcaption>
+      </figure>
+
+      <figure class="shot" style="margin: 0">
+        <div class="chat" role="img" aria-label="Recess posting live updates in a Slack channel: buddy bonuses, lead changes, standings and prizes">
+          <div class="head"># general <small>Recess is live</small></div>
+          <div class="stream" id="stream" aria-hidden="true">
+            <div class="msg">
+              <div class="av"><svg width="22" height="22" viewBox="0 0 66 64"><g transform="rotate(16 32 32)"><path d="M32 12c-9 0-15 7-15 16v9l-5 8h40l-5-8v-9c0-9-6-16-15-16z" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 50a5 5 0 0 0 10 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g></svg></div>
+              <div>
+                <div class="who"><b>Recess</b><span class="tag">APP</span><span class="time">9:00 AM</span></div>
+                <div class="body"><b>Week 2 is on.</b> 4 teams, every department mixed. Walks, lifts and shoveling all count.</div>
+                <div class="reacts"><span>🔔 12</span><span>💪 8</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="typing" id="typing" aria-hidden="true"><i></i><i></i><i></i>Recess is posting…</div>
+        </div>
+        <figcaption>In your Slack</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>We draft teams</h3><p>Mixed across departments. New every month.</p></div>
+        <div class="step"><b>02</b><h3>Everyone moves</h3><p>Walks, lifts, yoga, shoveling snow. It all counts.</p></div>
+        <div class="step"><b>03</b><h3>Everyone wins</h3><p>Prizes for everyone who plays. The best one for the top team.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 0">
+    <div class="wrap">
+      <h2>How the pilot works</h2>
+      <p class="sub">One company. One season. We build it around your team.</p>
+      <ol class="timeline">
+        <li><span class="when">Week 1</span><h3>Kickoff call</h3><p>30 minutes on your goals, team size and prize budget.</p></li>
+        <li><span class="when">Week 2</span><h3>Setup</h3><p>We draft mixed teams, add Recess to your Slack and send the launch emails.</p></li>
+        <li><span class="when">Every month</span><h3>Play</h3><p>New teams, a new challenge, prizes delivered. A 15-minute check-in and a short participation report.</p></li>
+        <li><span class="when">End of season</span><h3>Review</h3><p>We look at participation, cross-team connections and feedback together, then decide on next steps.</p></li>
+      </ol>
+      <div class="deal">
+        <div><h3>You bring</h3><ul><li>One point person</li><li>A prize budget</li><li>OK to add Recess to Slack</li><li>Honest feedback</li></ul></div>
+        <div><h3>We handle</h3><ul><li>Team drafting and launch</li><li>Scoring and cheat checks</li><li>Prizes and reminders</li><li>Monthly reports</li></ul></div>
+        <div class="perk"><h3>As our first pilot</h3><ul><li>Direct line to the founders</li><li>Your feedback decides what we build next</li><li>Recess shaped around your culture</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 0">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Want to be first?</h2>
+        <p>We're picking one company for our first season.</p>
+        <a class="btn btn-light" href="mailto:hello@outforrecessapp.com?subject=Recess%20pilot">Email us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Recess · Made in Maine</footer>
+
+<script>
+(function () {
+  var START = { Puffin: 1240, Moose: 1115, Loon: 980, Lobster: 860 };
+  var COLOR = { Puffin: '#0E3B2E', Moose: '#C2410C', Loon: '#2563EB', Lobster: '#DB2777' };
+  var ME = 'Puffin';
+  var pts = {};
+  var shown = {};
+  var board = document.getElementById('board');
+  var rows = {};
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var BELL = '<svg width="22" height="22" viewBox="0 0 66 64"><g transform="rotate(16 32 32)"><path d="M32 12c-9 0-15 7-15 16v9l-5 8h40l-5-8v-9c0-9-6-16-15-16z" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 50a5 5 0 0 0 10 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g></svg>';
+  var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
+
+  Object.keys(START).forEach(function (t) {
+    var r = document.createElement('div');
+    r.className = 'row' + (t === ME ? ' me' : '');
+    r.innerHTML = '<span class="n"></span><span class="dot" style="background:' + COLOR[t] + '"></span>' +
+      '<span class="mid"><span class="t">' + t + '</span><span class="meter"><i style="background:' + COLOR[t] + '"></i></span></span>' +
+      '<span class="p"></span><span class="plus"></span>';
+    board.appendChild(r);
+    rows[t] = r;
+  });
+
+  function order() { return Object.keys(pts).sort(function (a, b) { return pts[b] - pts[a]; }); }
+
+  function tween(t, to) {
+    var from = shown[t], t0 = performance.now(), d = reduce ? 0 : 900;
+    (function step(now) {
+      var k = d ? Math.max(0, Math.min(1, (now - t0) / d)) : 1;
+      var v = from + (to - from) * (1 - Math.pow(1 - k, 3));
+      shown[t] = v;
+      rows[t].querySelector('.p').textContent = fmt(v);
+      if (t === ME) document.getElementById('myPts').textContent = fmt(v) + ' pts';
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  function layout() {
+    var o = order(), max = pts[o[0]];
+    o.forEach(function (t, i) {
+      rows[t].style.transform = 'translateY(' + (i * 44) + 'px)';
+      rows[t].style.zIndex = 10 - i;
+      rows[t].querySelector('.n').textContent = i + 1;
+      rows[t].querySelector('.meter i').style.width = (pts[t] / max * 100) + '%';
+    });
+    var rk = document.getElementById('myRank');
+    var r = '#' + (o.indexOf(ME) + 1);
+    if (rk.textContent !== r) { rk.textContent = r; rk.classList.add('flash'); setTimeout(function () { rk.classList.remove('flash'); }, 900); }
+  }
+
+  function reset() {
+    Object.keys(START).forEach(function (t) { pts[t] = START[t]; shown[t] = START[t]; rows[t].querySelector('.p').textContent = fmt(START[t]); });
+    document.getElementById('myPts').textContent = fmt(START[ME]) + ' pts';
+    document.getElementById('goal').style.width = '62%';
+    layout();
+  }
+
+  // ---- phone bits
+  function toast(e) {
+    var el = document.getElementById('toast');
+    var avs = e.av.map(function (a) { return '<span style="background:' + a[1] + '">' + a[0] + '</span>'; }).join('');
+    el.innerHTML = '<div class="avs">' + avs + '</div><div class="tx"><b>' + e.who + '</b>' + e.what +
+      (e.badge ? '<br><span class="badge">' + e.badge + '</span>' : '') + '</div><span class="amt">+' + e.add + '</span>';
+    el.classList.add('show');
+    setTimeout(function () { el.classList.remove('show'); }, 2300);
+  }
+  function tap() {
+    var b = document.getElementById('logBtn');
+    b.classList.remove('tap'); void b.offsetWidth; b.classList.add('tap');
+    setTimeout(function () { b.classList.remove('tap'); }, 600);
+  }
+  function plus(t, n) {
+    var p = rows[t].querySelector('.plus');
+    p.textContent = '+' + n; p.classList.remove('go'); void p.offsetWidth; p.classList.add('go');
+  }
+  function feed(html) {
+    var f = document.getElementById('feed');
+    f.style.opacity = 0;
+    setTimeout(function () { f.innerHTML = html; f.style.opacity = 1; }, 250);
+  }
+  function confetti() {
+    if (reduce) return;
+    var c = document.getElementById('confetti'), cols = ['#FAE16B', '#3B6CF6', '#FF5A36', '#2EB67D', '#ffffff'];
+    for (var i = 0; i < 46; i++) {
+      var p = document.createElement('i');
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.background = cols[i % cols.length];
+      p.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+      p.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+      p.style.animationDelay = (Math.random() * .35) + 's';
+      c.appendChild(p);
+    }
+    setTimeout(function () { c.innerHTML = ''; }, 2400);
+  }
+
+  // ---- slack bits
+  var stream = document.getElementById('stream'), typing = document.getElementById('typing');
+  var clock = 9 * 60;
+  function post(html, reacts, after) {
+    typing.classList.add('on');
+    setTimeout(function () {
+      typing.classList.remove('on');
+      clock += 7 + Math.floor(Math.random() * 20);
+      var h = Math.floor(clock / 60), m = clock % 60, ap = h >= 12 ? 'PM' : 'AM', hh = h > 12 ? h - 12 : h;
+      var msg = document.createElement('div');
+      msg.className = 'msg';
+      msg.innerHTML = '<div class="av">' + BELL + '</div><div><div class="who"><b>Recess</b><span class="tag">APP</span><span class="time">' +
+        hh + ':' + (m < 10 ? '0' : '') + m + ' ' + ap + '</span></div><div class="body">' + html + '</div>' +
+        (reacts ? '<div class="reacts">' + reacts.map(function (r) { return '<span data-to="' + r[1] + '">' + r[0] + ' 1</span>'; }).join('') + '</div>' : '') + '</div>';
+      stream.appendChild(msg);
+      while (stream.children.length > 6) stream.removeChild(stream.firstChild);
+      msg.querySelectorAll('.reacts span').forEach(function (s, i) {
+        var to = +s.dataset.to, n = 1, em = s.textContent.split(' ')[0];
+        var iv = setInterval(function () {
+          n++; s.textContent = em + ' ' + n; s.classList.add('bump');
+          setTimeout(function () { s.classList.remove('bump'); }, 140);
+          if (n >= to) clearInterval(iv);
+        }, 180 + i * 90);
+      });
+      if (after) after(msg);
+    }, reduce ? 0 : 750);
+  }
+  function standings() {
+    var o = order(), max = pts[o[0]];
+    var html = '<b>Midweek standings</b><div class="stand">' + o.map(function (t) {
+      return '<div><em>' + t + '</em><s><i style="background:' + COLOR[t] + '" data-w="' + (pts[t] / max * 100) + '"></i></s><u>' + fmt(pts[t]) + '</u></div>';
+    }).join('') + '</div>';
+    post(html, [['📈', 9]], function (msg) {
+      setTimeout(function () { msg.querySelectorAll('.stand i').forEach(function (i) { i.style.width = i.dataset.w + '%'; }); }, 60);
+    });
+  }
+
+  // ---- the story
+  var A = function (l, c) { return [l, c]; };
+  var EVENTS = [
+    { team: 'Puffin', add: 60, who: 'Maya + Dev', what: 'Walked 2.1 mi together', badge: '2× buddy bonus', av: [A('M', '#FAE16B'), A('D', '#93C5FD')],
+      slack: '<b>Maya</b> (Sales) and <b>Dev</b> (Eng) walked 2.1 mi together. Buddy bonus: <b>2× points</b> for Puffin.', reacts: [['👟', 4], ['🔥', 7]] },
+    { team: 'Moose', add: 90, who: 'Priya', what: 'Ran a 5K', av: [A('P', '#FDBA74')],
+      slack: '<b>Priya</b> (Design) just ran a 5K. <b>+90</b> for Moose.', reacts: [['👏', 6]] },
+    { team: 'Moose', add: 110, who: 'Sam', what: 'Shoveled snow · 40 min', av: [A('S', '#FDBA74')],
+      slack: '<b>Sam</b> (Ops) shoveled snow for 40 minutes. Yes, it counts. <b>+110</b> for Moose.', reacts: [['❄️', 8], ['😂', 5]], lead: true },
+    { team: 'Lobster', add: 100, who: 'Alex + Kim', what: 'Lifted together', badge: '2× buddy bonus', av: [A('A', '#F9A8D4'), A('K', '#C4B5FD')],
+      slack: '<b>Alex</b> (HR) and <b>Kim</b> (Eng) hit the gym together. <b>2×</b> for Lobster.', reacts: [['💪', 6]] },
+    { team: 'Loon', add: 45, who: 'Jordan', what: 'Yoga · 30 min', av: [A('J', '#93C5FD')],
+      slack: '<b>Jordan</b> (Finance) did 30 minutes of yoga. <b>+45</b> for Loon.', reacts: [['🧘', 4]] },
+    { team: 'Puffin', add: 140, who: 'Maya + Chris', what: 'Hiked together · 4.3 mi', badge: '2× buddy bonus', av: [A('M', '#FAE16B'), A('C', '#86EFAC')],
+      slack: '<b>Maya</b> (Sales) and <b>Chris</b> (Support) hiked 4.3 mi. <b>2× points.</b>', reacts: [['🥾', 5], ['🔥', 9]], lead: true },
+    { standings: true },
+    { prize: true }
+  ];
+
+  var i = 0, timer = null, visible = true;
+  function run(e) {
+    if (e.standings) { standings(); feed('<b>Midweek standings</b> just posted in #general.'); return; }
+    if (e.prize) {
+      var sh = document.getElementById('sheet');
+      sh.classList.add('show'); confetti();
+      document.getElementById('goal').style.width = '100%';
+      post('<span class="alert">Prizes unlocked</span><br><b>14 people</b> hit 8 activities this month and unlocked their prize.', [['🎉', 14], ['🏆', 6]]);
+      setTimeout(function () { sh.classList.remove('show'); }, 2600);
+      return;
+    }
+    var leader = order()[0];
+    tap();
+    setTimeout(function () {
+      toast(e);
+      pts[e.team] += e.add;
+      tween(e.team, pts[e.team]);
+      plus(e.team, e.add);
+      layout();
+      if (e.team === ME) document.getElementById('goal').style.width = (62 + (pts[ME] - START[ME]) / 10) + '%';
+      feed('<b>' + e.who + '</b> · ' + e.what.toLowerCase() + ' · <b style="color:' + COLOR[e.team] + '">+' + e.add + ' ' + e.team + '</b>');
+      var newLeader = order()[0];
+      post(e.slack, e.reacts, function () {
+        if (newLeader !== leader) setTimeout(function () {
+          post('<span class="alert">Lead change</span><br><b>' + newLeader + '</b> takes first place, ' + fmt(pts[newLeader] - pts[order()[1]]) + ' points ahead.', [['🚨', 7], ['👀', 5]]);
+        }, 900);
+      });
+    }, 350);
+  }
+  function tick() {
+    if (!visible || document.hidden) { timer = setTimeout(tick, 600); return; }
+    if (i >= EVENTS.length) { i = 0; reset(); clock = 9 * 60; }
+    var e = EVENTS[i++];
+    run(e);
+    timer = setTimeout(tick, e.lead ? 4600 : e.prize ? 4200 : 3200);
+  }
+
+  reset();
+  if (reduce) return;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(document.querySelector('.shots'));
+  }
+  timer = setTimeout(tick, 1200);
+})();
+</script>
+
+</body>
+</html>
