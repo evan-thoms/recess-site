@@ -8,3 +8,4 @@ One-page site for Recess: monthly team challenges that mix departments for hybri
 It's a static page, so any static host works (Netlify, Vercel, GitHub Pages).
 
 Its sick as fuck
+kk
