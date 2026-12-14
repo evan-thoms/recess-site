@@ -53,7 +53,7 @@
   .you .rk.flash { background: #FAE16B; color: var(--green); }
   .you .goal { height: 6px; background: rgba(255,255,255,.18); border-radius: 3px; margin-top: 8px; overflow: hidden; }
   .you .goal i { display: block; height: 100%; width: 62%; background: #fff; border-radius: 3px; transition: width .8s cubic-bezier(.2,.8,.2,1); }
-  .board { position: relative; height: 176px; }
+  .board { position: relative; height: 176px; isolation: isolate; z-index: 0; }
   .row { position: absolute; left: 0; right: 0; top: 0; height: 44px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--line); font-size: 14px; transition: transform .7s cubic-bezier(.2,.8,.2,1); background: #fff; }
   .row .n { width: 14px; color: var(--muted); font-weight: 700; }
   .row .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
@@ -66,13 +66,13 @@
   .row .plus { position: absolute; right: 0; top: 8px; font-size: 12px; font-weight: 800; color: #0E9F6E; opacity: 0; pointer-events: none; }
   .row .plus.go { animation: rise 1.2s ease-out forwards; }
   @keyframes rise { 0% { opacity: 0; transform: translateY(6px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-22px); } }
-  .feed { background: var(--soft); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin: 12px 0; color: var(--muted); min-height: 56px; transition: opacity .3s; }
+  .feed { background: var(--soft); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin: 12px 0; color: var(--muted); height: 64px; overflow: hidden; transition: opacity .3s; }
   .feed b { color: var(--ink); }
   .phone .log { position: relative; display: block; text-align: center; background: var(--ink); color: #fff; border-radius: 999px; padding: 12px; font-weight: 600; font-size: 14px; overflow: hidden; transition: transform .15s; }
   .phone .log.tap { transform: scale(.95); }
   .phone .log.tap::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: rgba(255,255,255,.35); animation: ripple .6s ease-out; }
   @keyframes ripple { to { transform: scale(30); opacity: 0; } }
-  .toast { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; gap: 10px; align-items: center; background: #111; color: #fff; border-radius: 16px; padding: 10px 12px; box-shadow: 0 10px 24px rgba(0,0,0,.25); transform: translateY(-130%); transition: transform .45s cubic-bezier(.2,.9,.25,1.2); z-index: 3; }
+  .toast { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; gap: 10px; align-items: center; background: #111; color: #fff; border-radius: 16px; padding: 10px 12px; box-shadow: 0 10px 24px rgba(0,0,0,.25); transform: translateY(-130%); transition: transform .45s cubic-bezier(.2,.9,.25,1.2); z-index: 25; }
   .toast.show { transform: translateY(0); }
   .toast .avs { display: flex; flex: none; }
   .toast .avs span { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #111; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: #111; }
@@ -81,12 +81,12 @@
   .toast .tx b { display: block; font-size: 13px; }
   .toast .badge { display: inline-block; margin-top: 3px; background: #FAE16B; color: #111; font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 1px 7px; }
   .toast .amt { font-weight: 800; color: #6EE7B7; font-size: 15px; }
-  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--green); color: #fff; border-radius: 24px 24px 0 0; padding: 22px 20px 24px; text-align: center; transform: translateY(105%); transition: transform .55s cubic-bezier(.2,.9,.25,1.1); z-index: 4; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--green); color: #fff; border-radius: 24px 24px 0 0; padding: 22px 20px 24px; text-align: center; transform: translateY(105%); transition: transform .55s cubic-bezier(.2,.9,.25,1.1); z-index: 30; }
   .sheet.show { transform: translateY(0); }
   .sheet .gift { width: 54px; height: 54px; margin: 0 auto 10px; border-radius: 16px; background: #FAE16B; display: flex; align-items: center; justify-content: center; }
   .sheet b { display: block; font-size: 20px; letter-spacing: -.5px; }
   .sheet span { color: var(--pale); font-size: 13px; }
-  .confetti { position: absolute; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+  .confetti { position: absolute; inset: 0; pointer-events: none; z-index: 31; overflow: hidden; }
   .confetti i { position: absolute; top: -12px; width: 7px; height: 11px; border-radius: 2px; animation: fall 1.8s cubic-bezier(.25,.6,.5,1) forwards; }
   @keyframes fall { to { transform: translate(var(--dx), 560px) rotate(var(--r)); opacity: .9; } }
 
@@ -95,7 +95,7 @@
   .chat .head { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 1px solid #E8E8E8; font-weight: 700; font-size: 15px; }
   .chat .head small { font-weight: 500; color: #777; font-size: 12px; display: flex; align-items: center; gap: 6px; }
   .chat .head small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2EB67D; }
-  .stream { height: 400px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding-bottom: 6px; }
+  .stream { height: 450px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding-bottom: 6px; }
   .chat .msg { display: flex; gap: 12px; padding: 10px 18px; animation: pop .45s cubic-bezier(.2,.9,.25,1.1); }
   @keyframes pop { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
   .chat .av { width: 36px; height: 36px; border-radius: 8px; background: var(--green); display: flex; align-items: center; justify-content: center; flex: none; }
@@ -160,6 +160,28 @@
     section { padding: 40px 0; }
     .contact summary { padding: 7px 14px; font-size: 14px; }
   }
+
+  /* photos, joinable activities, good morning */
+  .toast .th { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex: none; }
+  .chat .pic { display: block; width: 240px; max-width: 100%; height: 135px; object-fit: cover; border-radius: 8px; margin-top: 7px; }
+  .inv { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .inv b { display: block; color: var(--ink); font-size: 13px; }
+  .inv > div { min-width: 0; }
+  .inv small { display: block; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .jbtn { flex: none; background: var(--green); color: #fff; font-weight: 700; font-size: 12px; padding: 5px 12px; border-radius: 999px; transition: background .25s, color .25s, transform .15s; }
+  .jbtn.on { background: #DDF1E6; color: var(--green); transform: scale(1.06); }
+  .going { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 11.5px; }
+  .avs2 { display: flex; }
+  .avs2 span { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--soft); margin-left: -5px; font-size: 9px; font-weight: 800; color: #111; display: flex; align-items: center; justify-content: center; animation: pop2 .35s cubic-bezier(.3,1.6,.5,1); }
+  .avs2 span:first-child { margin-left: 0; }
+  .chat .avs2 span { width: 22px; height: 22px; font-size: 10px; border-color: #fff; }
+  @keyframes pop2 { from { transform: scale(0); } to { transform: none; } }
+  .recap { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .recap i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+  .sbtns, .joinrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; font-size: 12.5px; color: #555; }
+  .sbtn { border: 1px solid #CFCFCF; border-radius: 6px; padding: 3px 12px; font-weight: 700; font-size: 13px; color: #1D1C1D; transition: background .2s, color .2s; }
+  .sbtn.go { background: #007A5A; border-color: #007A5A; color: #fff; }
+  .sbtn.on { background: #E8F5EF; border-color: #007A5A; color: #007A5A; }
 
   /* pulse survey */
   .pulse { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px 26px 18px; box-shadow: 0 10px 30px rgba(14,59,46,.06); }
@@ -230,7 +252,7 @@
           <div class="top"><b>Leaderboard</b><span>December · Week 2</span></div>
           <div class="you"><small>Your team · Puffin</small><div class="pts" id="myPts">1,240 pts</div><span class="rk" id="myRank">#1</span><div class="goal"><i id="goal"></i></div></div>
           <div class="board" id="board" aria-hidden="true"></div>
-          <div class="feed" id="feed"><b>Maya</b> (Sales) and <b>Dev</b> (Eng) walked together. 2× points.</div>
+          <div class="feed" id="feed"><b>Did something yesterday?</b> Log it for points. 2× with a coworker, 4× with a teammate.</div>
           <span class="log" id="logBtn">+ Log activity</span>
           <div class="sheet" id="sheet" aria-hidden="true">
             <div class="gift"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E3B2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/></svg></div>
@@ -245,16 +267,7 @@
       <figure class="shot" style="margin: 0">
         <div class="chat" role="img" aria-label="Recess posting live updates in a Slack channel: buddy bonuses, lead changes, standings and prizes">
           <div class="head"># general <small>Recess is live</small></div>
-          <div class="stream" id="stream" aria-hidden="true">
-            <div class="msg">
-              <div class="av"><svg width="22" height="22" viewBox="0 0 66 64"><g transform="rotate(16 32 32)"><path d="M32 12c-9 0-15 7-15 16v9l-5 8h40l-5-8v-9c0-9-6-16-15-16z" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 50a5 5 0 0 0 10 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g></svg></div>
-              <div>
-                <div class="who"><b>Recess</b><span class="tag">APP</span><span class="time">9:00 AM</span></div>
-                <div class="body"><b>Week 2 is on.</b> 4 teams, every department mixed. Walks, lifts and shoveling all count.</div>
-                <div class="reacts"><span>🔔 12</span><span>💪 8</span></div>
-              </div>
-            </div>
-          </div>
+          <div class="stream" id="stream" aria-hidden="true"></div>
           <div class="typing" id="typing" aria-hidden="true"><i></i><i></i><i></i>Recess is posting…</div>
         </div>
         <figcaption>In your Slack</figcaption>
@@ -270,7 +283,7 @@
       <h2>How it works</h2>
       <div class="steps">
         <div class="step"><b>01</b><h3>We draft teams</h3><p>Mixed across departments. New every month.</p></div>
-        <div class="step"><b>02</b><h3>Everyone moves</h3><p>Walks, lifts, yoga, shoveling snow. It all counts.</p></div>
+        <div class="step"><b>02</b><h3>Everyone moves</h3><p>Walks, pickleball, shoveling snow. It all counts. 2× points with a coworker, 4× with a teammate.</p></div>
         <div class="step"><b>03</b><h3>Everyone wins</h3><p>Prizes for everyone who plays. The best one for the top team.</p></div>
       </div>
     </div>
@@ -374,13 +387,16 @@
     document.getElementById('myPts').textContent = fmt(START[ME]) + ' pts';
     document.getElementById('goal').style.width = '62%';
     layout();
+    clock = 8 * 60;
+    goodMorning();
+    feed('<b>Did something yesterday?</b> Log it for points. 2× with a coworker, 4× with a teammate.');
   }
 
   // ---- phone bits
   function toast(e) {
     var el = document.getElementById('toast');
-    var avs = e.av.map(function (a) { return '<span style="background:' + a[1] + '">' + a[0] + '</span>'; }).join('');
-    el.innerHTML = '<div class="avs">' + avs + '</div><div class="tx"><b>' + e.who + '</b>' + e.what +
+    var avs = e.photo ? '<img class="th" src="' + e.photo + '" alt="">' : '<div class="avs">' + e.av.map(function (a) { return '<span style="background:' + a[1] + '">' + a[0] + '</span>'; }).join('') + '</div>';
+    el.innerHTML = avs + '<div class="tx"><b>' + e.who + '</b>' + e.what +
       (e.badge ? '<br><span class="badge">' + e.badge + '</span>' : '') + '</div><span class="amt">+' + e.add + '</span>';
     el.classList.add('show');
     setTimeout(function () { el.classList.remove('show'); }, 2300);
@@ -417,11 +433,11 @@
   // ---- slack bits
   var stream = document.getElementById('stream'), typing = document.getElementById('typing');
   var clock = 9 * 60;
-  function post(html, reacts, after) {
+  function post(html, reacts, after, at) {
     typing.classList.add('on');
     setTimeout(function () {
       typing.classList.remove('on');
-      clock += 7 + Math.floor(Math.random() * 20);
+      clock = at || clock + 7 + Math.floor(Math.random() * 20);
       var h = Math.floor(clock / 60), m = clock % 60, ap = h >= 12 ? 'PM' : 'AM', hh = h > 12 ? h - 12 : h;
       var msg = document.createElement('div');
       msg.className = 'msg';
@@ -429,7 +445,7 @@
         hh + ':' + (m < 10 ? '0' : '') + m + ' ' + ap + '</span></div><div class="body">' + html + '</div>' +
         (reacts ? '<div class="reacts">' + reacts.map(function (r) { return '<span data-to="' + r[1] + '">' + r[0] + ' 1</span>'; }).join('') + '</div>' : '') + '</div>';
       stream.appendChild(msg);
-      while (stream.children.length > 6) stream.removeChild(stream.firstChild);
+      while (stream.children.length > 5) stream.removeChild(stream.firstChild);
       msg.querySelectorAll('.reacts span').forEach(function (s, i) {
         var to = +s.dataset.to, n = 1, em = s.textContent.split(' ')[0];
         var iv = setInterval(function () {
@@ -453,26 +469,48 @@
 
   // ---- the story
   var A = function (l, c) { return [l, c]; };
+  function avHTML(a) { return '<span style="background:' + a[1] + '">' + a[0] + '</span>'; }
+  function msgHTML(time, body, reacts) {
+    return '<div class="msg"><div class="av">' + BELL + '</div><div><div class="who"><b>Recess</b><span class="tag">APP</span><span class="time">' + time + '</span></div><div class="body">' + body + '</div>' +
+      (reacts ? '<div class="reacts">' + reacts.map(function (r) { return '<span>' + r[0] + ' ' + r[1] + '</span>'; }).join('') + '</div>' : '') + '</div></div>';
+  }
+  function goodMorning() {
+    var recap = Object.keys(START).map(function (t) { return '<span><i style="background:' + COLOR[t] + '"></i>' + t + ' ' + fmt(START[t]) + '</span>'; }).join('');
+    stream.innerHTML = msgHTML('8:00 AM', '<b>Good morning! ☀️</b> Here\'s where things stand after yesterday:<div class="recap">' + recap + '</div>Did something yesterday? Upload it here to get your points.<div class="sbtns"><span class="sbtn go">Upload activity</span><span class="sbtn">Leaderboard</span></div>', [['☀️', 9], ['💪', 6]]);
+  }
+  var JOIN = [['Maya', A('M', '#FAE16B')], ['Dev', A('D', '#93C5FD')], ['Chris', A('C', '#86EFAC')], ['Kim', A('K', '#FDBA74')], ['Ana', A('A', '#FCA5A5')]];
+  function invite() {
+    feed('<div class="inv" style="margin-top:-2px"><div><b>🏃 5K at 5:30 PM</b><small>Puffins 4× · others 2×</small></div><span class="jbtn" id="jb">Join</span></div><div class="going"><span class="avs2" id="ja"></span><em id="jc"></em></div>');
+    post('<b>Maya</b> (Puffin) started an activity: <b>5K at 5:30 PM</b> from the office. Puffins get 4×, anyone else 2×.<div class="joinrow"><span class="sbtn go" id="sj">Join</span><span class="avs2" id="sa"></span><span id="sc"></span></div>', [['🙋', 6]], null, 8 * 60 + 24);
+    var n = 0;
+    function add() {
+      n++;
+      var a = document.getElementById('ja'), c = document.getElementById('jc'), sa = document.getElementById('sa'), sc = document.getElementById('sc');
+      if (a) { a.insertAdjacentHTML('beforeend', avHTML(JOIN[n - 1][1])); c.textContent = n + ' going'; }
+      if (sa) { sa.insertAdjacentHTML('beforeend', avHTML(JOIN[n - 1][1])); sc.textContent = n + ' going' + (JOIN[n - 1][0] === 'Kim' ? ' · Kim from Moose joined' : ''); }
+      if (n === 2) { tap(); var b = document.getElementById('jb'); if (b) { b.textContent = 'Joined ✓'; b.classList.add('on'); } var sj = document.getElementById('sj'); if (sj) { sj.textContent = 'Joined ✓'; sj.className = 'sbtn on'; } }
+      if (n < JOIN.length) setTimeout(add, 650);
+    }
+    setTimeout(add, reduce ? 0 : 1100);
+  }
   var EVENTS = [
-    { team: 'Puffin', add: 60, who: 'Maya + Dev', what: 'Walked 2.1 mi together', badge: '2× buddy bonus', av: [A('M', '#FAE16B'), A('D', '#93C5FD')],
-      slack: '<b>Maya</b> (Sales) and <b>Dev</b> (Eng) walked 2.1 mi together. Buddy bonus: <b>2× points</b> for Puffin.', reacts: [['👟', 4], ['🔥', 7]] },
-    { team: 'Moose', add: 90, who: 'Priya', what: 'Ran a 5K', av: [A('P', '#FDBA74')],
-      slack: '<b>Priya</b> (Design) just ran a 5K. <b>+90</b> for Moose.', reacts: [['👏', 6]] },
-    { team: 'Moose', add: 110, who: 'Sam', what: 'Shoveled snow · 40 min', av: [A('S', '#FDBA74')],
-      slack: '<b>Sam</b> (Ops) shoveled snow for 40 minutes. Yes, it counts. <b>+110</b> for Moose.', reacts: [['❄️', 8], ['😂', 5]], lead: true },
-    { team: 'Lobster', add: 100, who: 'Alex + Kim', what: 'Lifted together', badge: '2× buddy bonus', av: [A('A', '#F9A8D4'), A('K', '#C4B5FD')],
-      slack: '<b>Alex</b> (HR) and <b>Kim</b> (Eng) hit the gym together. <b>2×</b> for Lobster.', reacts: [['💪', 6]] },
-    { team: 'Loon', add: 45, who: 'Jordan', what: 'Yoga · 30 min', av: [A('J', '#93C5FD')],
-      slack: '<b>Jordan</b> (Finance) did 30 minutes of yoga. <b>+45</b> for Loon.', reacts: [['🧘', 4]] },
-    { team: 'Puffin', add: 140, who: 'Maya + Chris', what: 'Hiked together · 4.3 mi', badge: '2× buddy bonus', av: [A('M', '#FAE16B'), A('C', '#86EFAC')],
-      slack: '<b>Maya</b> (Sales) and <b>Chris</b> (Support) hiked 4.3 mi. <b>2× points.</b>', reacts: [['🥾', 5], ['🔥', 9]], lead: true },
+    { invite: true },
+    { team: 'Loon', add: 30, who: 'Jordan', what: 'Dog walk · 1.4 mi', photo: 'img/dog-walk.jpg', av: [A('J', '#93C5FD')],
+      slack: '<b>Jordan</b> (Finance) walked the dog before work. <b>+30</b> for Loon.', reacts: [['🐶', 9], ['👟', 4]] },
+    { team: 'Moose', add: 240, who: 'Priya + Sam', what: 'Shoveled snow · 40 min', badge: '4× teammate bonus', av: [A('P', '#FDBA74'), A('S', '#FDBA74')],
+      slack: '<b>Priya</b> (Design) and <b>Sam</b> (Ops) shoveled the lot together. Same team, so <b>4× points</b>: <b>+240</b> for Moose.', reacts: [['❄️', 8], ['😂', 5]], lead: true },
+    { team: 'Lobster', add: 100, who: 'Alex + Kim', what: 'Pickleball · 45 min', badge: '2× buddy bonus', photo: 'img/pickleball.jpg', av: [A('A', '#F9A8D4'), A('K', '#FDBA74')],
+      slack: '<b>Alex</b> (HR) and <b>Kim</b> (Eng) played pickleball at lunch. Different teams, still <b>2×</b>: <b>+100</b> for Lobster.', reacts: [['🏓', 7], ['🔥', 5]] },
+    { team: 'Puffin', add: 260, who: '5K at 5:30', what: '4 Puffins + Kim ran it', badge: '4× teammate bonus', photo: 'img/group-run.jpg', at: 18 * 60 + 9, av: [A('M', '#FAE16B')],
+      slack: '<b>5K at 5:30 is done.</b> Maya, Dev, Chris and Ana ran it with Kim from Moose. <b>4×</b> for the Puffins: <b>+260</b>.', reacts: [['🏃', 11], ['🔥', 9]], lead: true },
     { standings: true },
     { prize: true }
   ];
 
   var i = 0, timer = null, visible = true;
   function run(e) {
-    if (e.standings) { standings(); feed('<b>Midweek standings</b> just posted in #general.'); return; }
+    if (e.invite) { invite(); return; }
+    if (e.standings) { standings(); feed('<b>Standings</b> just posted in #general.'); return; }
     if (e.prize) {
       var sh = document.getElementById('sheet');
       sh.classList.add('show'); confetti();
@@ -489,22 +527,22 @@
       tween(e.team, pts[e.team]);
       plus(e.team, e.add);
       layout();
-      if (e.team === ME) document.getElementById('goal').style.width = (62 + (pts[ME] - START[ME]) / 10) + '%';
-      feed('<b>' + e.who + '</b> · ' + e.what.toLowerCase() + ' · <b style="color:' + COLOR[e.team] + '">+' + e.add + ' ' + e.team + '</b>');
+      if (e.team === ME) document.getElementById('goal').style.width = Math.min(100, 62 + (pts[ME] - START[ME]) / 10) + '%';
+      feed('<b>' + e.who + '</b> · ' + e.what + (e.badge ? ' · ' + e.badge : '') + ' · <b style="color:' + COLOR[e.team] + '">+' + e.add + ' ' + e.team + '</b>');
       var newLeader = order()[0];
-      post(e.slack, e.reacts, function () {
+      post(e.slack + (e.photo ? '<img class="pic" src="' + e.photo + '" alt="">' : ''), e.reacts, function () {
         if (newLeader !== leader) setTimeout(function () {
           post('<span class="alert">Lead change</span><br><b>' + newLeader + '</b> takes first place, ' + fmt(pts[newLeader] - pts[order()[1]]) + ' points ahead.', [['🚨', 7], ['👀', 5]]);
         }, 900);
-      });
+      }, e.at);
     }, 350);
   }
   function tick() {
     if (!visible || document.hidden) { timer = setTimeout(tick, 600); return; }
-    if (i >= EVENTS.length) { i = 0; reset(); clock = 9 * 60; }
+    if (i >= EVENTS.length) { i = 0; reset(); }
     var e = EVENTS[i++];
     run(e);
-    timer = setTimeout(tick, e.lead ? 4600 : e.prize ? 4200 : 3200);
+    timer = setTimeout(tick, e.invite ? 5200 : e.lead ? 4600 : e.prize ? 4200 : 3400);
   }
 
   reset();
@@ -549,7 +587,7 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') docu
 </script>
 <script>
 (function () {
-  var Q = [['I have a friend in another department', 22, 71], ['I look forward to coming in', 38, 66], ['I feel like part of a team', 45, 84], ['I moved with a coworker this week', 12, 63]];
+  var Q = [['I have a friend in another department', 22, 71], ['I look forward to coming in', 38, 66], ['I feel like part of a team', 45, 84], ['I did something active with a coworker this week', 12, 63]];
   var wrap = document.getElementById('pulseQ'), steps = document.getElementById('pulseSteps').children, rows = [], cur = Q.map(function (q) { return q[1]; });
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false, running = false;
   Q.forEach(function (q) {
